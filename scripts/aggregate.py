@@ -48,6 +48,17 @@ SOURCES = {
     "PuddinCat-BestClash": "https://raw.githubusercontent.com/PuddinCat/BestClash/refs/heads/main/proxies.yaml",
     "snakem982-proxypool": "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml",
     "OgdenThomas-freesub": "https://cdn.jsdelivr.net/gh/OgdenThomas/freesub@main/output/clash.yaml",
+    "ovmvo-FreeSub": "https://raw.githubusercontent.com/ovmvo/FreeSub/refs/heads/main/sub/permanent/mihomo.yaml",
+    "Au1rxx-free-vpn-subscriptions": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml",
+    "Barabama-FreeNodes": "https://raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/merged.yaml",
+    "ssrsub-ssr": "https://raw.githubusercontent.com/ssrsub/ssr/master/clash.yaml",
+    "vxiaov-free_proxies": "https://raw.githubusercontent.com/vxiaov/free_proxies/main/clash/clash.provider.yaml",
+    "xrayvip": "https://www.xrayvip.com/free.yaml",
+    "jiedianshouce": "https://jiedianshouce.com/free-nodes/latest.yaml",
+    "firefoxmmx2": "https://raw.githubusercontent.com/firefoxmmx2/v2rayshare_subcription/main/subscription/clash_sub.yaml",
+    "learnLi-free-nodes": "https://raw.githubusercontent.com/learnLi/free-nodes/output/list.meta.cn.yml",
+    "kooker-FreeSubsCheck": "https://raw.githubusercontent.com/kooker/FreeSubsCheck/main/mihomo.yaml",
+    "longyang-free-nodes-sub": "https://cdn.jsdelivr.net/gh/longyang1233/free-nodes-sub@main/clash.yaml",
 }
 
 

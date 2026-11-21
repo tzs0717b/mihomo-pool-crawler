@@ -44,5 +44,16 @@ python scripts/benchmark.py --mihomo /path/to/mihomo
 - [OgdenThomas/freesub](https://github.com/OgdenThomas/freesub)
 - [clashfree.cc](https://clashfree.cc/)：固定 YAML 地址。
 - [clashv2rayfree.com](https://clashv2rayfree.com/)：按北京时间抓取当天及前一天的 YAML，合并去重。
+- [ovmvo/FreeSub](https://github.com/ovmvo/FreeSub)
+- [Au1rxx/free-vpn-subscriptions](https://github.com/Au1rxx/free-vpn-subscriptions)
+- [Barabama/FreeNodes](https://github.com/Barabama/FreeNodes)
+- [ssrsub/ssr](https://github.com/ssrsub/ssr)
+- [vxiaov/free_proxies](https://github.com/vxiaov/free_proxies)
+- [xrayvip](https://www.xrayvip.com/free.yaml)
+- [节点手册](https://jiedianshouce.com/free-nodes/)
+- [firefoxmmx2/v2rayshare_subcription](https://github.com/firefoxmmx2/v2rayshare_subcription)
+- [learnLi/free-nodes](https://github.com/learnLi/free-nodes)
+- [kooker/FreeSubsCheck](https://github.com/kooker/FreeSubsCheck)
+- [longyang1233/free-nodes-sub](https://github.com/longyang1233/free-nodes-sub)
 
 `report.json` 记录每个源的抓取数量和去重后的新增数量。上游大多也是聚合池；地址能抓取不代表节点可用，可用性以本机测速为准。
