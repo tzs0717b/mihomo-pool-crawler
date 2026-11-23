@@ -8,7 +8,7 @@ https://raw.githubusercontent.com/tzs0717b/mihomo-pool-crawler/main/clash-subscr
 
 默认自动选择低延迟节点，每 5 分钟重新检测；局域网和国内流量直连，其余走「节点选择」。也可以手动指定节点。
 
-标题格式：`🇯🇵 日本 · 598ms · 0.3MB/s`。国旗和地区沿用上游标记，没有标记的显示「🌐 未知地区」，未经出口 IP 核实。延迟用 HTTPS 204 探测；带宽对延迟最低的 10 个节点及其余延迟排名中均匀抽取的 10 个节点做 256 KiB 下载抽样，结果是近似值，不代表持续带宽。未测或失败的节点标题不标速度。客户端后续自动测速不会改写标题。
+标题格式：`🇸🇬 新加坡 · 554ms · 1.7MB/s`。延迟用 HTTPS 204 探测，全池测一次；排名靠前的节点再串行复测 3 次取中位数，避免并发探测虚高。这些节点同时经出口 IP 核验真实地区（Cloudflare trace 的 `loc`），标题用实测地区，未核验的仍沿用上游标记。带宽用 1 MiB 下载，剔除建连与首字节时间后算吞吐，只测复测通过的节点。未测的节点标题不标速度和实测地区。客户端后续自动测速不会改写标题。
 
 目前手动更新，未启用 Actions。配置适用于 Mihomo/Clash Meta。
 
@@ -17,7 +17,7 @@ https://raw.githubusercontent.com/tzs0717b/mihomo-pool-crawler/main/clash-subscr
 ```sh
 python -m pip install -r requirements.txt
 python scripts/aggregate.py
-python scripts/benchmark.py --mihomo /path/to/mihomo
+python scripts/benchmark.py --mihomo /path/to/mihomo --speed-limit 50
 /path/to/mihomo -t -d /tmp/mihomo-check -f clash-subscription.yaml
 ```
 
