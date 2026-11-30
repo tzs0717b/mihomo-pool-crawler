@@ -1,0 +1,49 @@
+name: Refresh tested subscription
+
+"on":
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-tested-subscription
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Install Mihomo
+        env:
+          MIHOMO_VERSION: v1.19.33
+        run: |
+          curl -fsSL "https://github.com/MetaCubeX/mihomo/releases/download/${MIHOMO_VERSION}/mihomo-linux-amd64-${MIHOMO_VERSION}.gz" \
+            | gzip -d > /tmp/mihomo
+          chmod +x /tmp/mihomo
+          /tmp/mihomo -v
+      - name: Collect public nodes
+        run: python scripts/aggregate.py
+      - name: Probe, rank, and render subscription
+        run: python scripts/benchmark.py --mihomo /tmp/mihomo --workers 32 --timeout-ms 4500 --speed-limit 50
+      - name: Validate generated configuration
+        run: /tmp/mihomo -t -d /tmp/mihomo-check -f clash-subscription.yaml
+      - name: Commit changed outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nodes.yaml clash-subscription.yaml report.json benchmark.json
+          if git diff --cached --quiet; then
+            echo "No generated changes"
+          else
+            git commit -m "refresh ranked proxy subscription"
+            git push
+          fi
