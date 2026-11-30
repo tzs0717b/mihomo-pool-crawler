@@ -233,15 +233,23 @@ def select_proxy(base_url: str, name: str) -> None:
     api_request(base_url, "/proxies/GLOBAL", "PUT", {"name": name})
 
 
-def stable_latency(base_url: str, node: dict[str, Any], timeout_ms: int, rounds: int = RECHECK_TIMES) -> int | None:
-    """Serially re-probe a node and return the median delay, or None if any round fails."""
-    samples = []
+def stable_latency(
+    base_url: str,
+    node: dict[str, Any],
+    timeout_ms: int,
+    rounds: int = RECHECK_TIMES,
+    min_successes: int | None = None,
+) -> tuple[int | None, float]:
+    """Return median successful latency and the fraction of successful rechecks."""
+    required = min_successes if min_successes is not None else rounds
+    samples: list[int] = []
     for _ in range(rounds):
         _, delay = probe(base_url, node["name"], timeout_ms)
-        if delay is None:
-            return None
-        samples.append(delay)
-    return sorted(samples)[len(samples) // 2]
+        if delay is not None:
+            samples.append(delay)
+    if len(samples) < required:
+        return None, len(samples) / rounds
+    return sorted(samples)[len(samples) // 2], len(samples) / rounds
 
 
 def verify_geo(base_url: str, node: dict[str, Any], proxy_port: int) -> tuple[str | None, str | None]:
@@ -266,10 +274,10 @@ def measure_candidates(
     details: dict[str, dict[str, Any]] = {}
     verified: list[tuple[dict[str, Any], int]] = []
     for index, (node, initial) in enumerate(candidates, 1):
-        delay = stable_latency(base_url, node, 4500)
+        delay, success_rate = stable_latency(base_url, node, 4500, min_successes=2)
         if delay is None:
-            print(f"stable {index}/{len(candidates)}: dropped", flush=True)
-            details[node["name"]] = {"initial_ms": initial, "status": "unstable"}
+            print(f"stable {index}/{len(candidates)}: dropped ({success_rate:.0%} rechecks passed)", flush=True)
+            details[node["name"]] = {"initial_ms": initial, "status": "unstable", "success_rate": success_rate}
             continue
         geo_code, exit_ip = verify_geo(base_url, node, proxy_port)
         try:
@@ -282,6 +290,7 @@ def measure_candidates(
         details[node["name"]] = {
             "initial_ms": initial,
             "median_ms": delay,
+            "success_rate": success_rate,
             "geo": geo_code,
             "exit_ip": exit_ip,
             "speed_MB_s": round(speed, 3) if speed is not None else None,
@@ -291,25 +300,49 @@ def measure_candidates(
             speeds[node["name"]] = speed
         print(
             f"stable {index}/{len(candidates)}: {delay}ms geo={geo_code or '-'} "
-            f"speed={speed:.2f}MB/s" if speed is not None else
-            f"stable {index}/{len(candidates)}: {delay}ms geo={geo_code or '-'} speed=-",
+            f"success={success_rate:.0%} speed={speed:.2f}MB/s" if speed is not None else
+            f"stable {index}/{len(candidates)}: {delay}ms geo={geo_code or '-'} success={success_rate:.0%} speed=-",
             flush=True,
         )
     return verified, speeds, details
+
+
+def rank_nodes(
+    nodes_with_latency: list[tuple[dict[str, Any], int]],
+    speeds: dict[str, float] | None = None,
+    stability: dict[str, float] | None = None,
+) -> list[tuple[dict[str, Any], int]]:
+    speeds = speeds or {}
+    stability = stability or {}
+    return sorted(
+        nodes_with_latency,
+        key=lambda row: (
+            -stability.get(row[0]["name"], 0.0),
+            row[1],
+            -speeds.get(row[0]["name"], 0.0),
+            row[0]["name"].casefold(),
+        ),
+    )
 
 
 def config_for_output(
     nodes_with_latency: list[tuple[dict[str, Any], int]],
     speeds: dict[str, float] | None = None,
     geo: dict[str, str] | None = None,
+    stability: dict[str, float] | None = None,
+    unmeasured_nodes: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     speeds = speeds or {}
     geo = geo or {}
-    proxies = []
+    stability = stability or {}
+    unmeasured_nodes = unmeasured_nodes or []
+    ranked = rank_nodes(nodes_with_latency, speeds, stability)
+    proxies: list[dict[str, Any]] = []
     used_names: set[str] = set()
-    for source, delay in nodes_with_latency:
+
+    def append_node(source: dict[str, Any], title: str) -> str:
         node = dict(source)
-        base = display_name(str(node.get("name", "")), delay, speeds.get(source["name"]), geo.get(source["name"]))
+        base = title
         name = base
         suffix = 2
         while name in used_names:
@@ -318,7 +351,17 @@ def config_for_output(
         used_names.add(name)
         node["name"] = name
         proxies.append(node)
-    names = [node["name"] for node in proxies]
+        return name
+
+    ranked_names = [
+        append_node(
+            source,
+            display_name(str(source.get("name", "")), delay, speeds.get(source["name"]), geo.get(source["name"]))
+            + (f" · 稳定{stability[source['name']] * 100:.0f}%" if source["name"] in stability else ""),
+        )
+        for source, delay in ranked
+    ]
+    unmeasured_names = [append_node(node, f"未复测 · {node['name']}") for node in unmeasured_nodes]
     return {
         "mixed-port": 7890,
         "allow-lan": False,
@@ -327,8 +370,10 @@ def config_for_output(
         "ipv6": False,
         "proxies": proxies,
         "proxy-groups": [
-            {"name": "自动测速", "type": "url-test", "proxies": names, "url": TEST_URL, "interval": 300, "tolerance": 80},
-            {"name": "节点选择", "type": "select", "proxies": ["自动测速", "DIRECT", *names]},
+            {"name": "质量排序", "type": "select", "proxies": ranked_names or ["DIRECT"]},
+            {"name": "自动测速", "type": "url-test", "proxies": ranked_names or ["DIRECT"], "url": TEST_URL, "interval": 300, "tolerance": 80},
+            {"name": "未复测", "type": "select", "proxies": unmeasured_names or ["DIRECT"]},
+            {"name": "节点选择", "type": "select", "proxies": ["质量排序", "自动测速", "DIRECT", "未复测"]},
         ],
         "rules": [
             "GEOSITE,private,DIRECT",
@@ -400,15 +445,19 @@ def run(input_path: Path, output_path: Path, report_path: Path, mihomo: str, wor
             if not tested:
                 print("No node survived the stability re-check; previous output kept.", file=sys.stderr)
                 return 1
-            measured = {node["name"]: delay for node, delay in tested}
-            # Keep every node that passed latency; only measured ones carry verified region and throughput.
-            merged = [(node, measured.get(node["name"], delay)) for node, delay in success]
-            merged.sort(key=lambda row: (row[1], row[0]["name"].casefold()))
+            stability = {
+                node["name"]: float(details[node["name"]].get("success_rate", 1.0))
+                for node, _ in tested
+            }
+            deep_names = {node["name"] for node, _ in tested}
+            unmeasured = [node for node, _ in success if node["name"] not in deep_names]
             geo = {name: info["geo"] for name, info in details.items() if info.get("geo")}
-            config = config_for_output(merged, speeds, geo)
+            config = config_for_output(tested, speeds, geo, stability, unmeasured)
             content = yaml.safe_dump(config, allow_unicode=True, sort_keys=False, width=120)
             atomic_write(output_path, content)
             delays = [delay for _, delay in success]
+            ranked_delays = [delay for _, delay in rank_nodes(tested, speeds, stability)]
+            ranked_results = rank_nodes(tested, speeds, stability)
             mismatched = [
                 {
                     "upstream": country_label(str(next(n for n, _ in success if n["name"] == name)["name"])),
@@ -426,8 +475,13 @@ def run(input_path: Path, output_path: Path, report_path: Path, mihomo: str, wor
                 "timeout_ms": timeout_ms,
                 "stability": {
                     "rechecks": RECHECK_TIMES,
+                    "minimum_successes": 2,
                     "candidates": min(speed_limit, len(success)),
                     "survived": len(tested),
+                    "success_rates": {
+                        display_name(node["name"], delay, speeds.get(node["name"]), geo.get(node["name"])): stability[node["name"]]
+                        for node, delay in tested
+                    },
                 },
                 "geo": {
                     "url": GEO_URL,
@@ -439,12 +493,12 @@ def run(input_path: Path, output_path: Path, report_path: Path, mihomo: str, wor
                     "url": SPEED_URL,
                     "sample_bytes": SPEED_BYTES,
                     "candidates": min(speed_limit, len(success)),
-                    "sampling": f"fastest {speed_limit} by median of {RECHECK_TIMES} serial re-probes",
+                    "sampling": f"fastest {speed_limit} by median latency; stability-ranked output",
                     "throughput_excludes_setup": True,
                     "measured": len(speeds),
                     "results_MB_s": {
                         display_name(node["name"], delay, speeds.get(node["name"]), geo.get(node["name"])): round(speeds[node["name"]], 2)
-                        for node, delay in merged
+                        for node, delay in ranked_results
                         if node["name"] in speeds
                     },
                 },
@@ -452,10 +506,14 @@ def run(input_path: Path, output_path: Path, report_path: Path, mihomo: str, wor
                     "min": min(delays),
                     "median": sorted(delays)[len(delays) // 2],
                     "max": max(delays),
+                    "ranked_candidates": [
+                        {"rank": rank, "latency_ms": delay}
+                        for rank, delay in enumerate(ranked_delays, 1)
+                    ],
                 },
             }
             atomic_write(report_path, json.dumps(report, ensure_ascii=False, indent=2) + "\n")
-            print(f"Wrote {len(merged)} passing nodes ({len(tested)} stability-checked, {len(speeds)} measured) to {output_path}")
+            print(f"Wrote {len(tested) + len(unmeasured)} passing nodes ({len(tested)} stable-ranked, {len(unmeasured)} latency-only, {len(speeds)} speed-tested) to {output_path}")
             return 0
         finally:
             process.terminate()

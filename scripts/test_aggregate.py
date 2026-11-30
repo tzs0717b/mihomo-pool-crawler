@@ -2,7 +2,7 @@ import unittest
 
 from datetime import datetime, timezone
 from aggregate import canonical, is_valid_proxy, parse_document, default_sources
-from benchmark import country_info, display_name, config_for_output
+from benchmark import country_info, display_name, config_for_output, rank_nodes, stable_latency
 
 
 class AggregateTests(unittest.TestCase):
@@ -21,8 +21,27 @@ class AggregateTests(unittest.TestCase):
     def test_output_group_contains_named_nodes(self):
         config = config_for_output([({"name": "JP node", "type": "ss", "server": "example.org", "port": 443}, 250)], {"JP node": 1.5})
         self.assertEqual(config["proxies"][0]["name"], "🇯🇵 日本 · 250ms · 1.5MB/s")
-        self.assertEqual(config["proxy-groups"][0]["type"], "url-test")
+        self.assertEqual(config["proxy-groups"][0]["name"], "质量排序")
+        self.assertEqual(config["proxy-groups"][1]["type"], "url-test")
         self.assertEqual(config["rules"][-1], "MATCH,节点选择")
+
+    def test_quality_sort_prefers_stability_then_latency_then_speed(self):
+        stable = {"name": "stable", "type": "ss", "server": "stable.example", "port": 443}
+        fast = {"name": "fast", "type": "ss", "server": "fast.example", "port": 443}
+        slow = {"name": "slow", "type": "ss", "server": "slow.example", "port": 443}
+        ordered = rank_nodes([(fast, 100), (slow, 90), (stable, 140)], {"fast": 4.0, "slow": 1.0}, {"stable": 1.0, "fast": 2 / 3, "slow": 2 / 3})
+        self.assertEqual([node["name"] for node, _ in ordered], ["stable", "slow", "fast"])
+
+    def test_failed_rechecks_are_excluded_but_ranked_for_stability(self):
+        good = {"name": "good", "type": "ss", "server": "good.example", "port": 443}
+        partial = {"name": "partial", "type": "ss", "server": "partial.example", "port": 443}
+        untested = {"name": "untested", "type": "ss", "server": "untested.example", "port": 443}
+        config = config_for_output([(partial, 100), (good, 120)], {"partial": 8.0, "good": 2.0}, stability={"partial": 2 / 3, "good": 1.0}, unmeasured_nodes=[untested])
+        self.assertEqual(config["proxies"][0]["name"], "🌐 未知地区 · 120ms · 2.0MB/s · 稳定100%")
+        self.assertEqual([node["name"] for node in config["proxies"]], ["🌐 未知地区 · 120ms · 2.0MB/s · 稳定100%", "🌐 未知地区 · 100ms · 8.0MB/s · 稳定67%", "未复测 · untested"])
+        self.assertEqual(config["proxy-groups"][0]["name"], "质量排序")
+        self.assertEqual(config["proxy-groups"][0]["proxies"], [config["proxies"][0]["name"], config["proxies"][1]["name"]])
+        self.assertEqual(config["proxy-groups"][2]["proxies"], ["未复测 · untested"])
 
     def test_parses_proxy_list(self):
         result = parse_document("proxies:\n  - {name: test, type: socks5, server: 1.2.3.4, port: 1080}\n")
