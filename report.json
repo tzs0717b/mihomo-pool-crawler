@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-30T11:55:10+00:00",
-  "total_nodes": 9561,
+  "updated_at": "2026-11-30T12:27:34+00:00",
+  "total_nodes": 9604,
   "sources": {
     "freeSub": {
       "url": "https://raw.githubusercontent.com/Ruk1ng001/freeSub/main/clash.yaml",
@@ -35,25 +35,25 @@
     "ermaozi": {
       "url": "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml",
       "ok": true,
-      "nodes": 91,
-      "parsed": 375
+      "nodes": 74,
+      "parsed": 374
     },
     "Eternity": {
       "url": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity.yml",
       "ok": true,
-      "nodes": 138,
+      "nodes": 139,
       "parsed": 201
     },
     "anaer-Sub": {
       "url": "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml",
       "ok": true,
-      "nodes": 2062,
+      "nodes": 2065,
       "parsed": 2118
     },
     "yy1588133-proxy-pool": {
       "url": "https://raw.githubusercontent.com/yy1588133/proxy-pool/main/clash.yaml",
       "ok": true,
-      "nodes": 1,
+      "nodes": 28,
       "parsed": 666
     },
     "go4sharing-sub": {
@@ -71,7 +71,7 @@
     "735754647-Free-Nodes": {
       "url": "https://735754647.github.io/Free-Nodes/clash.yaml",
       "ok": true,
-      "nodes": 1266,
+      "nodes": 1265,
       "parsed": 1548
     },
     "steam-100-free-proxy-sub": {
@@ -83,7 +83,7 @@
     "ermao-blog": {
       "url": "https://blog.ermao.net/sub/clash/ermao.net",
       "ok": true,
-      "nodes": 0,
+      "nodes": 20,
       "parsed": 375
     },
     "clashfree.cc": {
@@ -101,7 +101,7 @@
     "snakem982-proxypool": {
       "url": "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml",
       "ok": true,
-      "nodes": 29,
+      "nodes": 0,
       "parsed": 63
     },
     "OgdenThomas-freesub": {
@@ -119,13 +119,13 @@
     "Au1rxx-free-vpn-subscriptions": {
       "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml",
       "ok": true,
-      "nodes": 639,
-      "parsed": 1654
+      "nodes": 679,
+      "parsed": 1598
     },
     "Barabama-FreeNodes": {
       "url": "https://raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/merged.yaml",
       "ok": true,
-      "nodes": 2899,
+      "nodes": 2898,
       "parsed": 3448
     },
     "ssrsub-ssr": {
