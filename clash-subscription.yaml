@@ -7317,7 +7317,7 @@ proxies:
   servername: www.cloudflare.com
   client-fingerprint: chrome
   alpn:
-  - "channel@networld_vpn-channel@networld_vpn-channel@networld_vpn-channel@networld_vpn-channel@networld_vpn-channel@networld_vpn-channel@networld_vpn-channel@networld_vpnù\x80"
+  - channel@networld_vpn-channel@networld_vpn-channel@networld_vpn-channel@networld_vpn-channel@networld_vpn-channel@networld_vpn-channel@networld_vpn-channel@networld_vpnù
   reality-opts:
     public-key: ALT8hIGeZEhi0sQFbXP_ntBg8Xo-v7i0YCLrqTnBxRk
     short-id: 0990d22f
@@ -28791,7 +28791,7 @@ proxies:
   server: 202.146.222.29
   port: 443
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: "https://t.me/wangcai2ð\x9F\x87ð\x9F\x87"
+  sni: https://t.me/wangcai2ðð
   skip-cert-verify: true
 - name: '🇭🇰 香港 · 767ms · 未复测 #3'
   type: hysteria2
@@ -29273,7 +29273,7 @@ proxies:
   server: 202.146.222.29
   port: 443
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: "https://t.me/wangcai2ð\x9F\x87"
+  sni: https://t.me/wangcai2ð
   skip-cert-verify: true
 - name: '🌐 未知地区 · 781ms · 未复测 #4'
   password: 'null'
@@ -38004,7 +38004,7 @@ proxies:
   server: 202.146.222.29
   port: 443
   password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: "https://t.me/wangcai2ð\x9F\x87¨ð\x9F\x87³"
+  sni: https://t.me/wangcai2ð¨ð³
   skip-cert-verify: true
 - name: 🇩🇪 德国 · 1497ms · 未复测
   type: ss
@@ -44441,7 +44441,7 @@ proxies:
 proxy-groups:
 - name: 质量排序
   type: select
-  proxies: &id001
+  proxies:
   - 🇺🇸 美国 · 53ms · 59.0MB/s · 稳定100%
   - 🇺🇸 美国 · 56ms · 稳定100%
   - '🇺🇸 美国 · 56ms · 稳定100% #2'
@@ -44493,7 +44493,56 @@ proxy-groups:
   - 🇺🇸 美国 · 108ms · 4.0MB/s · 稳定67%
 - name: 自动测速
   type: url-test
-  proxies: *id001
+  proxies:
+  - 🇺🇸 美国 · 53ms · 59.0MB/s · 稳定100%
+  - 🇺🇸 美国 · 56ms · 稳定100%
+  - '🇺🇸 美国 · 56ms · 稳定100% #2'
+  - 🇺🇸 美国 · 57ms · 33.2MB/s · 稳定100%
+  - 🇺🇸 美国 · 57ms · 33.1MB/s · 稳定100%
+  - 🇺🇸 美国 · 57ms · 33.0MB/s · 稳定100%
+  - 🇺🇸 美国 · 57ms · 32.6MB/s · 稳定100%
+  - 🇺🇸 美国 · 57ms · 1.5MB/s · 稳定100%
+  - 🇺🇸 美国 · 57ms · 稳定100%
+  - 🇺🇸 美国 · 59ms · 32.5MB/s · 稳定100%
+  - 🇺🇸 美国 · 61ms · 22.8MB/s · 稳定100%
+  - 🇺🇸 美国 · 66ms · 22.9MB/s · 稳定100%
+  - 🇺🇸 美国 · 66ms · 22.8MB/s · 稳定100%
+  - 🇺🇸 美国 · 66ms · 21.4MB/s · 稳定100%
+  - 🇺🇸 美国 · 67ms · 35.1MB/s · 稳定100%
+  - 🇺🇸 美国 · 67ms · 29.7MB/s · 稳定100%
+  - 🇺🇸 美国 · 68ms · 32.8MB/s · 稳定100%
+  - 🇺🇸 美国 · 68ms · 30.6MB/s · 稳定100%
+  - 🇺🇸 美国 · 69ms · 20.9MB/s · 稳定100%
+  - 🇺🇸 美国 · 78ms · 23.6MB/s · 稳定100%
+  - 🇺🇸 美国 · 80ms · 6.9MB/s · 稳定100%
+  - 🇺🇸 美国 · 81ms · 0.6MB/s · 稳定100%
+  - 🇺🇸 美国 · 83ms · 6.1MB/s · 稳定100%
+  - 🇺🇸 美国 · 84ms · 23.7MB/s · 稳定100%
+  - 🇺🇸 美国 · 87ms · 43.3MB/s · 稳定100%
+  - 🇨🇦 加拿大 · 89ms · 4.5MB/s · 稳定100%
+  - 🇺🇸 美国 · 90ms · 39.1MB/s · 稳定100%
+  - 🇺🇸 美国 · 96ms · 16.0MB/s · 稳定100%
+  - 🇨🇦 加拿大 · 96ms · 5.5MB/s · 稳定100%
+  - 🇺🇸 美国 · 97ms · 2.0MB/s · 稳定100%
+  - 🇺🇸 美国 · 100ms · 20.3MB/s · 稳定100%
+  - 🇺🇸 美国 · 102ms · 20.6MB/s · 稳定100%
+  - 🇺🇸 美国 · 103ms · 18.3MB/s · 稳定100%
+  - 🇺🇸 美国 · 103ms · 18.0MB/s · 稳定100%
+  - 🇺🇸 美国 · 107ms · 48.4MB/s · 稳定100%
+  - 🇺🇸 美国 · 107ms · 22.4MB/s · 稳定100%
+  - 🇺🇸 美国 · 107ms · 7.0MB/s · 稳定100%
+  - 🇺🇸 美国 · 109ms · 45.4MB/s · 稳定100%
+  - 🇺🇸 美国 · 110ms · 20.8MB/s · 稳定100%
+  - 🇺🇸 美国 · 115ms · 12.2MB/s · 稳定100%
+  - 🇺🇸 美国 · 120ms · 46.3MB/s · 稳定100%
+  - 🇺🇸 美国 · 120ms · 21.8MB/s · 稳定100%
+  - 🇺🇸 美国 · 121ms · 24.5MB/s · 稳定100%
+  - 🇺🇸 美国 · 122ms · 稳定100%
+  - 🇨🇦 加拿大 · 124ms · 4.5MB/s · 稳定100%
+  - 🇨🇦 加拿大 · 128ms · 6.8MB/s · 稳定100%
+  - 🇺🇸 美国 · 130ms · 21.8MB/s · 稳定100%
+  - 🇺🇸 美国 · 132ms · 38.7MB/s · 稳定100%
+  - 🇺🇸 美国 · 108ms · 4.0MB/s · 稳定67%
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 80

@@ -11,6 +11,7 @@ import re
 import sys
 import tempfile
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone, timedelta
@@ -113,6 +114,19 @@ def is_valid_proxy(proxy: dict[str, Any]) -> bool:
     return True
 
 
+def clean_control_characters(value: Any) -> Any:
+    if isinstance(value, str):
+        return "".join(char for char in value if unicodedata.category(char) != "Cc")
+    if isinstance(value, list):
+        return [clean_control_characters(item) for item in value]
+    if isinstance(value, dict):
+        return {
+            clean_control_characters(key) if isinstance(key, str) else key: clean_control_characters(item)
+            for key, item in value.items()
+        }
+    return value
+
+
 def canonical(proxy: dict[str, Any]) -> str:
     normalized = {key: value for key, value in proxy.items() if key != "name"}
     return json.dumps(normalized, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
@@ -136,11 +150,11 @@ def aggregate(source_urls: dict[str, str], workers: int = 8) -> tuple[list[dict[
         parsed = parse_document(text)
         accepted = 0
         for proxy in parsed:
-            if not is_valid_proxy(proxy):
+            clean = clean_control_characters(proxy)
+            if not is_valid_proxy(clean):
                 continue
-            key = canonical(proxy)
+            key = canonical(clean)
             if key not in unique:
-                clean = dict(proxy)
                 clean["name"] = str(clean.get("name") or f"{clean['type']}-{clean['server']}:{clean['port']}")[:128]
                 unique[key] = clean
                 accepted += 1

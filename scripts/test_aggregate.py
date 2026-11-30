@@ -1,7 +1,7 @@
 import unittest
 
 from datetime import datetime, timezone
-from aggregate import canonical, is_valid_proxy, parse_document, default_sources
+from aggregate import canonical, clean_control_characters, is_valid_proxy, parse_document, default_sources
 from benchmark import (
     MIN_TRANSFER_SECONDS,
     SPEED_BYTES,
@@ -77,6 +77,21 @@ class AggregateTests(unittest.TestCase):
         result = parse_document("proxies:\n  - {name: test, type: socks5, server: 1.2.3.4, port: 1080}\n")
         self.assertEqual(len(result), 1)
         self.assertEqual(result[0]["server"], "1.2.3.4")
+
+    def test_recursive_control_character_cleanup_preserves_flags(self):
+        source = {
+            "name": "🇭🇰 Hong Kong\u009f",
+            "sni": "https://t.me/name\u0080\u009f",
+            "alpn": ["h2\u0080", "h3"],
+            "nested": {"key\u0085": "value\u009c"},
+            "number": 7,
+        }
+        cleaned = clean_control_characters(source)
+        self.assertEqual(cleaned["name"], "🇭🇰 Hong Kong")
+        self.assertEqual(cleaned["sni"], "https://t.me/name")
+        self.assertEqual(cleaned["alpn"], ["h2", "h3"])
+        self.assertEqual(cleaned["nested"], {"key": "value"})
+        self.assertEqual(cleaned["number"], 7)
 
     def test_rejects_loopback_and_bad_ports(self):
         template = {"name": "x", "type": "ss", "server": "127.0.0.53", "port": 443}
