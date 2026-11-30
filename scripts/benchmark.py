@@ -27,14 +27,11 @@ DEFAULT_INPUT = ROOT / "nodes.yaml"
 DEFAULT_OUTPUT = ROOT / "clash-subscription.yaml"
 DEFAULT_REPORT = ROOT / "benchmark.json"
 TEST_URL = "https://www.gstatic.com/generate_204"
-SPEED_BYTES = 4 * 1048576
-SPEED_URL = f"https://speed.cloudflare.com/__down?bytes={SPEED_BYTES}"
-SPEED_TEST_COUNT = 10
-SPEED_TIMEOUT = 20
-MIN_TRANSFER_SECONDS = 0.05
+DEEP_TEST_COUNT = 10
 GEO_URL = "https://www.cloudflare.com/cdn-cgi/trace"
 GEO_TIMEOUT = 8
-RECHECK_TIMES = 3
+RECHECK_TIMES = 4
+MIN_SUCCESS_RATE = 0.5
 
 
 def available_port() -> int:
@@ -193,34 +190,6 @@ def query_exit_geo(proxy_port: int, timeout: int = GEO_TIMEOUT) -> tuple[str | N
     return None, ip or None
 
 
-def measure_download_speed(proxy_port: int, timeout: int = SPEED_TIMEOUT) -> tuple[float | None, float | None]:
-    """Return (throughput_MB_s, ttfb_seconds) using curl's own timing so buffering cannot distort it."""
-    command = [
-        "curl", "--silent", "--show-error", "--output", "/dev/null",
-        "--proxy", f"http://127.0.0.1:{proxy_port}", "--noproxy", "",
-        "--connect-timeout", "6", "--max-time", str(timeout),
-        "--max-filesize", str(SPEED_BYTES),
-        "--write-out", "%{http_code} %{size_download} %{time_starttransfer} %{time_total}",
-        SPEED_URL,
-    ]
-    try:
-        proc = subprocess.run(command, capture_output=True, text=True, timeout=timeout + 5)
-    except (subprocess.TimeoutExpired, OSError):
-        return None, None
-    parts = proc.stdout.strip().split()
-    if proc.returncode != 0 or len(parts) != 4:
-        return None, None
-    try:
-        code, size, ttfb, total = int(parts[0]), int(float(parts[1])), float(parts[2]), float(parts[3])
-    except ValueError:
-        return None, None
-    if code != 200 or size < SPEED_BYTES // 4:
-        return None, None
-    transfer = total - ttfb
-    if transfer <= 0 or transfer < MIN_TRANSFER_SECONDS:
-        return None, ttfb
-    return size / transfer / 1_000_000, ttfb
-
 def api_request(base_url: str, path: str, method: str = "GET", payload: dict[str, Any] | None = None) -> dict[str, Any]:
     body = json.dumps(payload).encode() if payload is not None else None
     request = urllib.request.Request(f"{base_url}{path}", data=body, method=method, headers={"Content-Type": "application/json"})
@@ -265,27 +234,21 @@ def measure_candidates(
     base_url: str,
     nodes_with_latency: list[tuple[dict[str, Any], int]],
     proxy_port: int,
-    limit: int = SPEED_TEST_COUNT,
-) -> tuple[list[tuple[dict[str, Any], int]], dict[str, float], dict[str, dict[str, Any]]]:
-    """Serially re-check the fastest `limit` nodes, verify exit region, and sample download speed."""
+    limit: int = DEEP_TEST_COUNT,
+) -> tuple[list[tuple[dict[str, Any], int]], dict[str, dict[str, Any]]]:
+    """Serially re-check the fastest `limit` nodes and verify their exit region."""
     ordered = sorted(nodes_with_latency, key=lambda row: (row[1], row[0]["name"].casefold()))
     candidates = ordered[:limit]
-    speeds: dict[str, float] = {}
     details: dict[str, dict[str, Any]] = {}
     verified: list[tuple[dict[str, Any], int]] = []
+    required = max(1, round(RECHECK_TIMES * MIN_SUCCESS_RATE))
     for index, (node, initial) in enumerate(candidates, 1):
-        delay, success_rate = stable_latency(base_url, node, 4500, min_successes=2)
+        delay, success_rate = stable_latency(base_url, node, 4500, min_successes=required)
         if delay is None:
             print(f"stable {index}/{len(candidates)}: dropped ({success_rate:.0%} rechecks passed)", flush=True)
             details[node["name"]] = {"initial_ms": initial, "status": "unstable", "success_rate": success_rate}
             continue
         geo_code, exit_ip = verify_geo(base_url, node, proxy_port)
-        try:
-            select_proxy(base_url, node["name"])
-            time.sleep(0.15)
-            speed, overhead = measure_download_speed(proxy_port)
-        except (urllib.error.URLError, TimeoutError, OSError, ValueError):
-            speed, overhead = None, None
         verified.append((node, delay))
         details[node["name"]] = {
             "initial_ms": initial,
@@ -293,33 +256,24 @@ def measure_candidates(
             "success_rate": success_rate,
             "geo": geo_code,
             "exit_ip": exit_ip,
-            "speed_MB_s": round(speed, 3) if speed is not None else None,
-            "setup_seconds": round(overhead, 3) if overhead is not None else None,
         }
-        if speed is not None:
-            speeds[node["name"]] = speed
         print(
-            f"stable {index}/{len(candidates)}: {delay}ms geo={geo_code or '-'} "
-            f"success={success_rate:.0%} speed={speed:.2f}MB/s" if speed is not None else
-            f"stable {index}/{len(candidates)}: {delay}ms geo={geo_code or '-'} success={success_rate:.0%} speed=-",
+            f"stable {index}/{len(candidates)}: {delay}ms geo={geo_code or '-'} success={success_rate:.0%}",
             flush=True,
         )
-    return verified, speeds, details
+    return verified, details
 
 
 def rank_nodes(
     nodes_with_latency: list[tuple[dict[str, Any], int]],
-    speeds: dict[str, float] | None = None,
     stability: dict[str, float] | None = None,
 ) -> list[tuple[dict[str, Any], int]]:
-    speeds = speeds or {}
     stability = stability or {}
     return sorted(
         nodes_with_latency,
         key=lambda row: (
             -stability.get(row[0]["name"], 0.0),
             row[1],
-            -speeds.get(row[0]["name"], 0.0),
             row[0]["name"].casefold(),
         ),
     )
@@ -327,18 +281,16 @@ def rank_nodes(
 
 def config_for_output(
     nodes_with_latency: list[tuple[dict[str, Any], int]],
-    speeds: dict[str, float] | None = None,
     geo: dict[str, str] | None = None,
     stability: dict[str, float] | None = None,
     unmeasured_nodes: list[dict[str, Any]] | None = None,
     unmeasured_delays: dict[str, int] | None = None,
 ) -> dict[str, Any]:
-    speeds = speeds or {}
     geo = geo or {}
     stability = stability or {}
     unmeasured_nodes = unmeasured_nodes or []
     unmeasured_delays = unmeasured_delays or {}
-    ranked = rank_nodes(nodes_with_latency, speeds, stability)
+    ranked = rank_nodes(nodes_with_latency, stability)
     proxies: list[dict[str, Any]] = []
     used_names: set[str] = set()
 
@@ -358,7 +310,7 @@ def config_for_output(
     ranked_names = [
         append_node(
             source,
-            display_name(str(source.get("name", "")), delay, speeds.get(source["name"]), geo.get(source["name"]))
+            display_name(str(source.get("name", "")), delay, None, geo.get(source["name"]))
             + (f" · 稳定{stability[source['name']] * 100:.0f}%" if source["name"] in stability else ""),
         )
         for source, delay in ranked
@@ -409,7 +361,7 @@ def atomic_write(path: Path, content: str) -> None:
             os.unlink(temporary)
 
 
-def run(input_path: Path, output_path: Path, report_path: Path, mihomo: str, workers: int, timeout_ms: int, speed_limit: int = SPEED_TEST_COUNT) -> int:
+def run(input_path: Path, output_path: Path, report_path: Path, mihomo: str, workers: int, timeout_ms: int, deep_limit: int = DEEP_TEST_COUNT) -> int:
     nodes = with_unique_names(load_nodes(input_path))
     if not nodes:
         raise ValueError("no proxy nodes found")
@@ -451,7 +403,7 @@ def run(input_path: Path, output_path: Path, report_path: Path, mihomo: str, wor
             if not success:
                 print("No nodes passed the latency test; previous output kept.", file=sys.stderr)
                 return 1
-            tested, speeds, details = measure_candidates(base_url, success, proxy_port, speed_limit)
+            tested, details = measure_candidates(base_url, success, proxy_port, deep_limit)
             if not tested:
                 print("No node survived the stability re-check; previous output kept.", file=sys.stderr)
                 return 1
@@ -464,12 +416,12 @@ def run(input_path: Path, output_path: Path, report_path: Path, mihomo: str, wor
             unmeasured = [node for node, _ in unmeasured_rows]
             unmeasured_delays = {node["name"]: delay for node, delay in unmeasured_rows}
             geo = {name: info["geo"] for name, info in details.items() if info.get("geo")}
-            config = config_for_output(tested, speeds, geo, stability, unmeasured, unmeasured_delays)
+            config = config_for_output(tested, geo, stability, unmeasured, unmeasured_delays)
             content = yaml.safe_dump(config, allow_unicode=True, sort_keys=False, width=120)
             atomic_write(output_path, content)
             delays = [delay for _, delay in success]
-            ranked_delays = [delay for _, delay in rank_nodes(tested, speeds, stability)]
-            ranked_results = rank_nodes(tested, speeds, stability)
+            ranked = rank_nodes(tested, stability)
+            ranked_delays = [delay for _, delay in ranked]
             mismatched = [
                 {
                     "upstream": country_label(str(next(n for n, _ in success if n["name"] == name)["name"])),
@@ -487,11 +439,12 @@ def run(input_path: Path, output_path: Path, report_path: Path, mihomo: str, wor
                 "timeout_ms": timeout_ms,
                 "stability": {
                     "rechecks": RECHECK_TIMES,
-                    "minimum_successes": 2,
-                    "candidates": min(speed_limit, len(success)),
+                    "minimum_success_rate": MIN_SUCCESS_RATE,
+                    "minimum_successes": max(1, round(RECHECK_TIMES * MIN_SUCCESS_RATE)),
+                    "candidates": min(deep_limit, len(success)),
                     "survived": len(tested),
                     "success_rates": {
-                        display_name(node["name"], delay, speeds.get(node["name"]), geo.get(node["name"])): stability[node["name"]]
+                        display_name(node["name"], delay, None, geo.get(node["name"])): stability[node["name"]]
                         for node, delay in tested
                     },
                 },
@@ -500,19 +453,6 @@ def run(input_path: Path, output_path: Path, report_path: Path, mihomo: str, wor
                     "verified": len(geo),
                     "upstream_mismatched": len(mismatched),
                     "examples": mismatched[:20],
-                },
-                "speed_test": {
-                    "url": SPEED_URL,
-                    "sample_bytes": SPEED_BYTES,
-                    "candidates": min(speed_limit, len(success)),
-                    "sampling": f"fastest {speed_limit} by median latency; stability-ranked output",
-                    "throughput_excludes_setup": True,
-                    "measured": len(speeds),
-                    "results_MB_s": {
-                        display_name(node["name"], delay, speeds.get(node["name"]), geo.get(node["name"])): round(speeds[node["name"]], 2)
-                        for node, delay in ranked_results
-                        if node["name"] in speeds
-                    },
                 },
                 "latency_ms": {
                     "min": min(delays),
@@ -525,7 +465,7 @@ def run(input_path: Path, output_path: Path, report_path: Path, mihomo: str, wor
                 },
             }
             atomic_write(report_path, json.dumps(report, ensure_ascii=False, indent=2) + "\n")
-            print(f"Wrote {len(tested) + len(unmeasured)} passing nodes ({len(tested)} stable-ranked, {len(unmeasured)} latency-only, {len(speeds)} speed-tested) to {output_path}")
+            print(f"Wrote {len(tested) + len(unmeasured)} passing nodes ({len(tested)} stable-ranked, {len(unmeasured)} latency-only) to {output_path}")
             return 0
         finally:
             process.terminate()
@@ -544,16 +484,16 @@ def main() -> int:
     parser.add_argument("--mihomo", default=os.environ.get("MIHOMO_BIN", "mihomo"))
     parser.add_argument("--workers", type=int, default=32)
     parser.add_argument("--timeout-ms", type=int, default=4500)
-    parser.add_argument("--speed-limit", type=int, default=SPEED_TEST_COUNT, help="how many fastest nodes get re-checked and speed sampled")
+    parser.add_argument("--deep-limit", type=int, default=DEEP_TEST_COUNT, help="how many fastest nodes get re-checked and region-verified")
     args = parser.parse_args()
     if not 1 <= args.workers <= 128:
         parser.error("--workers must be between 1 and 128")
-    if not 1 <= args.speed_limit <= 2000:
-        parser.error("--speed-limit must be between 1 and 2000")
+    if not 1 <= args.deep_limit <= 2000:
+        parser.error("--deep-limit must be between 1 and 2000")
     if not 500 <= args.timeout_ms <= 30000:
         parser.error("--timeout-ms must be between 500 and 30000")
     try:
-        return run(args.input.resolve(), args.output.resolve(), args.report.resolve(), args.mihomo, args.workers, args.timeout_ms, args.speed_limit)
+        return run(args.input.resolve(), args.output.resolve(), args.report.resolve(), args.mihomo, args.workers, args.timeout_ms, args.deep_limit)
     except (OSError, ValueError, RuntimeError, yaml.YAMLError) as exc:
         print(f"benchmark failed: {exc}", file=sys.stderr)
         return 2
