@@ -1,70 +1,47 @@
 {
-  "tested_at": "2026-11-30T12:35:00+00:00",
+  "tested_at": "2026-11-30T13:40:18+00:00",
   "test_url": "https://www.gstatic.com/generate_204",
-  "tested": 9604,
-  "alive": 4266,
-  "failed": 5338,
+  "tested": 9593,
+  "alive": 4157,
+  "failed": 5436,
   "timeout_ms": 4500,
   "stability": {
-    "rechecks": 3,
+    "rechecks": 4,
+    "minimum_success_rate": 0.5,
     "minimum_successes": 2,
     "candidates": 50,
-    "survived": 49,
+    "survived": 47,
     "success_rates": {
-      "🇺🇸 美国 · 66ms · 21.4MB/s": 1.0,
-      "🇺🇸 美国 · 120ms · 21.8MB/s": 1.0,
-      "🇺🇸 美国 · 53ms · 59.0MB/s": 1.0,
-      "🇺🇸 美国 · 57ms · 33.2MB/s": 1.0,
-      "🇺🇸 美国 · 57ms · 33.0MB/s": 1.0,
-      "🇺🇸 美国 · 57ms · 32.6MB/s": 1.0,
-      "🇺🇸 美国 · 57ms · 33.1MB/s": 1.0,
-      "🇺🇸 美国 · 56ms": 1.0,
-      "🇺🇸 美国 · 61ms · 22.8MB/s": 1.0,
-      "🇺🇸 美国 · 57ms · 1.5MB/s": 1.0,
-      "🇺🇸 美国 · 57ms": 1.0,
-      "🇺🇸 美国 · 90ms · 39.1MB/s": 1.0,
-      "🇺🇸 美国 · 59ms · 32.5MB/s": 1.0,
-      "🇺🇸 美国 · 84ms · 23.7MB/s": 1.0,
-      "🇺🇸 美国 · 83ms · 6.1MB/s": 1.0,
-      "🇺🇸 美国 · 132ms · 38.7MB/s": 1.0,
-      "🇺🇸 美国 · 121ms · 24.5MB/s": 1.0,
-      "🇺🇸 美国 · 107ms · 48.4MB/s": 1.0,
-      "🇺🇸 美国 · 68ms · 32.8MB/s": 1.0,
-      "🇺🇸 美国 · 67ms · 29.7MB/s": 1.0,
-      "🇺🇸 美国 · 69ms · 20.9MB/s": 1.0,
-      "🇺🇸 美国 · 109ms · 45.4MB/s": 1.0,
-      "🇺🇸 美国 · 68ms · 30.6MB/s": 1.0,
-      "🇺🇸 美国 · 110ms · 20.8MB/s": 1.0,
-      "🇺🇸 美国 · 115ms · 12.2MB/s": 1.0,
-      "🇺🇸 美国 · 130ms · 21.8MB/s": 1.0,
-      "🇺🇸 美国 · 66ms · 22.8MB/s": 1.0,
-      "🇺🇸 美国 · 80ms · 6.9MB/s": 1.0,
-      "🇺🇸 美国 · 67ms · 35.1MB/s": 1.0,
-      "🇺🇸 美国 · 120ms · 46.3MB/s": 1.0,
-      "🇺🇸 美国 · 122ms": 1.0,
-      "🇺🇸 美国 · 78ms · 23.6MB/s": 1.0,
-      "🇺🇸 美国 · 107ms · 22.4MB/s": 1.0,
-      "🇨🇦 加拿大 · 128ms · 6.8MB/s": 1.0,
-      "🇨🇦 加拿大 · 89ms · 4.5MB/s": 1.0,
-      "🇺🇸 美国 · 100ms · 20.3MB/s": 1.0,
-      "🇺🇸 美国 · 102ms · 20.6MB/s": 1.0,
-      "🇺🇸 美国 · 66ms · 22.9MB/s": 1.0,
-      "🇨🇦 加拿大 · 124ms · 4.5MB/s": 1.0,
-      "🇨🇦 加拿大 · 96ms · 5.5MB/s": 1.0,
-      "🇺🇸 美国 · 107ms · 7.0MB/s": 1.0,
-      "🇺🇸 美国 · 97ms · 2.0MB/s": 1.0,
-      "🇺🇸 美国 · 81ms · 0.6MB/s": 1.0,
-      "🇺🇸 美国 · 103ms · 18.0MB/s": 1.0,
-      "🇺🇸 美国 · 108ms · 4.0MB/s": 0.6666666666666666,
-      "🇺🇸 美国 · 103ms · 18.3MB/s": 1.0,
-      "🇺🇸 美国 · 96ms · 16.0MB/s": 1.0,
-      "🇺🇸 美国 · 87ms · 43.3MB/s": 1.0
+      "🇺🇸 美国 · 28ms": 1.0,
+      "🇺🇸 美国 · 69ms": 1.0,
+      "🌐 未知地区 · 4136ms": 0.5,
+      "🇺🇸 美国 · 33ms": 1.0,
+      "🇺🇸 美国 · 34ms": 1.0,
+      "🇺🇸 美国 · 30ms": 1.0,
+      "🇺🇸 美国 · 36ms": 1.0,
+      "🇺🇸 美国 · 31ms": 1.0,
+      "🇺🇸 美国 · 35ms": 1.0,
+      "🇺🇸 美国 · 38ms": 1.0,
+      "🇺🇸 美国 · 42ms": 1.0,
+      "🇺🇸 美国 · 43ms": 1.0,
+      "🇺🇸 美国 · 130ms": 1.0,
+      "🇺🇸 美国 · 41ms": 1.0,
+      "🇺🇸 美国 · 45ms": 1.0,
+      "🇺🇸 美国 · 53ms": 1.0,
+      "🇺🇸 美国 · 40ms": 1.0,
+      "🇺🇸 美国 · 39ms": 1.0,
+      "🇺🇸 美国 · 29ms": 1.0,
+      "🇺🇸 美国 · 51ms": 1.0,
+      "🇺🇸 美国 · 37ms": 1.0,
+      "🇺🇸 美国 · 48ms": 1.0,
+      "🇺🇸 美国 · 52ms": 1.0,
+      "🇺🇸 美国 · 27ms": 1.0
     }
   },
   "geo": {
     "url": "https://www.cloudflare.com/cdn-cgi/trace",
-    "verified": 49,
-    "upstream_mismatched": 13,
+    "verified": 46,
+    "upstream_mismatched": 11,
     "examples": [
       {
         "upstream": "未知地区",
@@ -107,274 +84,203 @@
         "verified": "美国"
       },
       {
-        "upstream": "美国",
-        "verified": "加拿大"
-      },
-      {
-        "upstream": "未知地区",
-        "verified": "美国"
-      },
-      {
-        "upstream": "未知地区",
+        "upstream": "法国",
         "verified": "美国"
       }
     ]
   },
-  "speed_test": {
-    "url": "https://speed.cloudflare.com/__down?bytes=4194304",
-    "sample_bytes": 4194304,
-    "candidates": 50,
-    "sampling": "fastest 50 by median latency; stability-ranked output",
-    "throughput_excludes_setup": true,
-    "measured": 45,
-    "results_MB_s": {
-      "🇺🇸 美国 · 53ms · 59.0MB/s": 59.02,
-      "🇺🇸 美国 · 57ms · 33.2MB/s": 33.16,
-      "🇺🇸 美国 · 57ms · 33.1MB/s": 33.07,
-      "🇺🇸 美国 · 57ms · 33.0MB/s": 32.98,
-      "🇺🇸 美国 · 57ms · 32.6MB/s": 32.64,
-      "🇺🇸 美国 · 57ms · 1.5MB/s": 1.51,
-      "🇺🇸 美国 · 59ms · 32.5MB/s": 32.46,
-      "🇺🇸 美国 · 61ms · 22.8MB/s": 22.81,
-      "🇺🇸 美国 · 66ms · 22.9MB/s": 22.87,
-      "🇺🇸 美国 · 66ms · 22.8MB/s": 22.83,
-      "🇺🇸 美国 · 66ms · 21.4MB/s": 21.42,
-      "🇺🇸 美国 · 67ms · 35.1MB/s": 35.12,
-      "🇺🇸 美国 · 67ms · 29.7MB/s": 29.74,
-      "🇺🇸 美国 · 68ms · 32.8MB/s": 32.77,
-      "🇺🇸 美国 · 68ms · 30.6MB/s": 30.62,
-      "🇺🇸 美国 · 69ms · 20.9MB/s": 20.87,
-      "🇺🇸 美国 · 78ms · 23.6MB/s": 23.56,
-      "🇺🇸 美国 · 80ms · 6.9MB/s": 6.88,
-      "🇺🇸 美国 · 81ms · 0.6MB/s": 0.59,
-      "🇺🇸 美国 · 83ms · 6.1MB/s": 6.13,
-      "🇺🇸 美国 · 84ms · 23.7MB/s": 23.71,
-      "🇺🇸 美国 · 87ms · 43.3MB/s": 43.26,
-      "🇨🇦 加拿大 · 89ms · 4.5MB/s": 4.5,
-      "🇺🇸 美国 · 90ms · 39.1MB/s": 39.12,
-      "🇺🇸 美国 · 96ms · 16.0MB/s": 16.03,
-      "🇨🇦 加拿大 · 96ms · 5.5MB/s": 5.5,
-      "🇺🇸 美国 · 97ms · 2.0MB/s": 2.03,
-      "🇺🇸 美国 · 100ms · 20.3MB/s": 20.31,
-      "🇺🇸 美国 · 102ms · 20.6MB/s": 20.65,
-      "🇺🇸 美国 · 103ms · 18.3MB/s": 18.26,
-      "🇺🇸 美国 · 103ms · 18.0MB/s": 18.0,
-      "🇺🇸 美国 · 107ms · 48.4MB/s": 48.39,
-      "🇺🇸 美国 · 107ms · 22.4MB/s": 22.36,
-      "🇺🇸 美国 · 107ms · 7.0MB/s": 7.0,
-      "🇺🇸 美国 · 109ms · 45.4MB/s": 45.42,
-      "🇺🇸 美国 · 110ms · 20.8MB/s": 20.8,
-      "🇺🇸 美国 · 115ms · 12.2MB/s": 12.15,
-      "🇺🇸 美国 · 120ms · 46.3MB/s": 46.34,
-      "🇺🇸 美国 · 120ms · 21.8MB/s": 21.85,
-      "🇺🇸 美国 · 121ms · 24.5MB/s": 24.45,
-      "🇨🇦 加拿大 · 124ms · 4.5MB/s": 4.48,
-      "🇨🇦 加拿大 · 128ms · 6.8MB/s": 6.83,
-      "🇺🇸 美国 · 130ms · 21.8MB/s": 21.79,
-      "🇺🇸 美国 · 132ms · 38.7MB/s": 38.67,
-      "🇺🇸 美国 · 108ms · 4.0MB/s": 4.04
-    }
-  },
   "latency_ms": {
-    "min": 48,
-    "median": 574,
-    "max": 4496,
+    "min": 27,
+    "median": 641,
+    "max": 4495,
     "ranked_candidates": [
       {
         "rank": 1,
-        "latency_ms": 53
+        "latency_ms": 27
       },
       {
         "rank": 2,
-        "latency_ms": 56
+        "latency_ms": 28
       },
       {
         "rank": 3,
-        "latency_ms": 56
+        "latency_ms": 28
       },
       {
         "rank": 4,
-        "latency_ms": 57
+        "latency_ms": 29
       },
       {
         "rank": 5,
-        "latency_ms": 57
+        "latency_ms": 30
       },
       {
         "rank": 6,
-        "latency_ms": 57
+        "latency_ms": 31
       },
       {
         "rank": 7,
-        "latency_ms": 57
+        "latency_ms": 33
       },
       {
         "rank": 8,
-        "latency_ms": 57
+        "latency_ms": 33
       },
       {
         "rank": 9,
-        "latency_ms": 57
+        "latency_ms": 34
       },
       {
         "rank": 10,
-        "latency_ms": 59
+        "latency_ms": 34
       },
       {
         "rank": 11,
-        "latency_ms": 61
+        "latency_ms": 34
       },
       {
         "rank": 12,
-        "latency_ms": 66
+        "latency_ms": 34
       },
       {
         "rank": 13,
-        "latency_ms": 66
+        "latency_ms": 35
       },
       {
         "rank": 14,
-        "latency_ms": 66
+        "latency_ms": 35
       },
       {
         "rank": 15,
-        "latency_ms": 67
+        "latency_ms": 35
       },
       {
         "rank": 16,
-        "latency_ms": 67
+        "latency_ms": 35
       },
       {
         "rank": 17,
-        "latency_ms": 68
+        "latency_ms": 36
       },
       {
         "rank": 18,
-        "latency_ms": 68
+        "latency_ms": 36
       },
       {
         "rank": 19,
-        "latency_ms": 69
+        "latency_ms": 36
       },
       {
         "rank": 20,
-        "latency_ms": 78
+        "latency_ms": 36
       },
       {
         "rank": 21,
-        "latency_ms": 80
+        "latency_ms": 36
       },
       {
         "rank": 22,
-        "latency_ms": 81
+        "latency_ms": 36
       },
       {
         "rank": 23,
-        "latency_ms": 83
+        "latency_ms": 36
       },
       {
         "rank": 24,
-        "latency_ms": 84
+        "latency_ms": 37
       },
       {
         "rank": 25,
-        "latency_ms": 87
+        "latency_ms": 38
       },
       {
         "rank": 26,
-        "latency_ms": 89
+        "latency_ms": 38
       },
       {
         "rank": 27,
-        "latency_ms": 90
+        "latency_ms": 38
       },
       {
         "rank": 28,
-        "latency_ms": 96
+        "latency_ms": 38
       },
       {
         "rank": 29,
-        "latency_ms": 96
+        "latency_ms": 39
       },
       {
         "rank": 30,
-        "latency_ms": 97
+        "latency_ms": 39
       },
       {
         "rank": 31,
-        "latency_ms": 100
+        "latency_ms": 39
       },
       {
         "rank": 32,
-        "latency_ms": 102
+        "latency_ms": 40
       },
       {
         "rank": 33,
-        "latency_ms": 103
+        "latency_ms": 41
       },
       {
         "rank": 34,
-        "latency_ms": 103
+        "latency_ms": 42
       },
       {
         "rank": 35,
-        "latency_ms": 107
+        "latency_ms": 42
       },
       {
         "rank": 36,
-        "latency_ms": 107
+        "latency_ms": 43
       },
       {
         "rank": 37,
-        "latency_ms": 107
+        "latency_ms": 43
       },
       {
         "rank": 38,
-        "latency_ms": 109
+        "latency_ms": 43
       },
       {
         "rank": 39,
-        "latency_ms": 110
+        "latency_ms": 43
       },
       {
         "rank": 40,
-        "latency_ms": 115
+        "latency_ms": 45
       },
       {
         "rank": 41,
-        "latency_ms": 120
+        "latency_ms": 48
       },
       {
         "rank": 42,
-        "latency_ms": 120
+        "latency_ms": 51
       },
       {
         "rank": 43,
-        "latency_ms": 121
+        "latency_ms": 52
       },
       {
         "rank": 44,
-        "latency_ms": 122
+        "latency_ms": 53
       },
       {
         "rank": 45,
-        "latency_ms": 124
+        "latency_ms": 69
       },
       {
         "rank": 46,
-        "latency_ms": 128
-      },
-      {
-        "rank": 47,
         "latency_ms": 130
       },
       {
-        "rank": 48,
-        "latency_ms": 132
-      },
-      {
-        "rank": 49,
-        "latency_ms": 108
+        "rank": 47,
+        "latency_ms": 4136
       }
     ]
   }
