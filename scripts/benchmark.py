@@ -27,11 +27,11 @@ DEFAULT_INPUT = ROOT / "nodes.yaml"
 DEFAULT_OUTPUT = ROOT / "clash-subscription.yaml"
 DEFAULT_REPORT = ROOT / "benchmark.json"
 TEST_URL = "https://www.gstatic.com/generate_204"
-SPEED_URL = "https://speed.cloudflare.com/__down?bytes=1048576"
-SPEED_BYTES = 1048576
+SPEED_BYTES = 4 * 1048576
+SPEED_URL = f"https://speed.cloudflare.com/__down?bytes={SPEED_BYTES}"
 SPEED_TEST_COUNT = 10
 SPEED_TIMEOUT = 20
-MIN_TRANSFER_SECONDS = 0.3
+MIN_TRANSFER_SECONDS = 0.05
 GEO_URL = "https://www.cloudflare.com/cdn-cgi/trace"
 GEO_TIMEOUT = 8
 RECHECK_TIMES = 3
@@ -217,7 +217,7 @@ def measure_download_speed(proxy_port: int, timeout: int = SPEED_TIMEOUT) -> tup
     if code != 200 or size < SPEED_BYTES // 4:
         return None, None
     transfer = total - ttfb
-    if transfer < MIN_TRANSFER_SECONDS:
+    if transfer <= 0 or transfer < MIN_TRANSFER_SECONDS:
         return None, ttfb
     return size / transfer / 1_000_000, ttfb
 
@@ -331,11 +331,13 @@ def config_for_output(
     geo: dict[str, str] | None = None,
     stability: dict[str, float] | None = None,
     unmeasured_nodes: list[dict[str, Any]] | None = None,
+    unmeasured_delays: dict[str, int] | None = None,
 ) -> dict[str, Any]:
     speeds = speeds or {}
     geo = geo or {}
     stability = stability or {}
     unmeasured_nodes = unmeasured_nodes or []
+    unmeasured_delays = unmeasured_delays or {}
     ranked = rank_nodes(nodes_with_latency, speeds, stability)
     proxies: list[dict[str, Any]] = []
     used_names: set[str] = set()
@@ -361,7 +363,15 @@ def config_for_output(
         )
         for source, delay in ranked
     ]
-    unmeasured_names = [append_node(node, f"未复测 · {node['name']}") for node in unmeasured_nodes]
+    unmeasured_names = [
+        append_node(
+            node,
+            f"{display_name(str(node.get('name', '')), unmeasured_delays[node['name']])} · 未复测"
+            if node.get("name") in unmeasured_delays
+            else f"未复测 · {node['name']}",
+        )
+        for node in unmeasured_nodes
+    ]
     return {
         "mixed-port": 7890,
         "allow-lan": False,
@@ -450,9 +460,11 @@ def run(input_path: Path, output_path: Path, report_path: Path, mihomo: str, wor
                 for node, _ in tested
             }
             deep_names = {node["name"] for node, _ in tested}
-            unmeasured = [node for node, _ in success if node["name"] not in deep_names]
+            unmeasured_rows = [(node, delay) for node, delay in success if node["name"] not in deep_names]
+            unmeasured = [node for node, _ in unmeasured_rows]
+            unmeasured_delays = {node["name"]: delay for node, delay in unmeasured_rows}
             geo = {name: info["geo"] for name, info in details.items() if info.get("geo")}
-            config = config_for_output(tested, speeds, geo, stability, unmeasured)
+            config = config_for_output(tested, speeds, geo, stability, unmeasured, unmeasured_delays)
             content = yaml.safe_dump(config, allow_unicode=True, sort_keys=False, width=120)
             atomic_write(output_path, content)
             delays = [delay for _, delay in success]
