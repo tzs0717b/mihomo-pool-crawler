@@ -1,53 +1,41 @@
 {
-  "tested_at": "2026-12-15T14:18:48+00:00",
+  "tested_at": "2026-12-16T08:49:01+00:00",
   "test_url": "https://www.gstatic.com/generate_204",
-  "tested": 8661,
-  "alive": 3426,
-  "failed": 5235,
+  "tested": 9625,
+  "alive": 4784,
+  "failed": 4841,
   "timeout_ms": 4500,
   "stability": {
     "rechecks": 4,
     "minimum_success_rate": 0.5,
     "minimum_successes": 2,
     "candidates": 50,
-    "survived": 48,
+    "survived": 49,
     "success_rates": {
-      "🇺🇸 美国 · 104ms": 1.0,
-      "🇺🇸 美国 · 159ms": 1.0,
-      "🇺🇸 美国 · 112ms": 1.0,
-      "🇺🇸 美国 · 100ms": 1.0,
-      "🇺🇸 美国 · 116ms": 1.0,
-      "🇺🇸 美国 · 117ms": 1.0,
-      "🇺🇸 美国 · 70ms": 1.0,
-      "🇺🇸 美国 · 41ms": 1.0,
-      "🇺🇸 美国 · 113ms": 1.0,
-      "🇺🇸 美国 · 72ms": 1.0,
-      "🇺🇸 美国 · 122ms": 1.0,
-      "🇺🇸 美国 · 119ms": 1.0,
+      "🇺🇸 美国 · 27ms": 1.0,
+      "🇺🇸 美国 · 26ms": 1.0,
+      "🇺🇸 美国 · 25ms": 1.0,
+      "🇺🇸 美国 · 24ms": 1.0,
+      "🇺🇸 美国 · 29ms": 1.0,
       "🇺🇸 美国 · 37ms": 1.0,
-      "🇺🇸 美国 · 120ms": 1.0,
-      "🇺🇸 美国 · 124ms": 1.0,
+      "🇺🇸 美国 · 34ms": 1.0,
+      "🇺🇸 美国 · 35ms": 1.0,
+      "🇺🇸 美国 · 36ms": 1.0,
+      "🇺🇸 美国 · 46ms": 1.0,
+      "🇺🇸 美国 · 44ms": 1.0,
+      "🇺🇸 美国 · 39ms": 1.0,
+      "🇺🇸 美国 · 42ms": 1.0,
+      "🇺🇸 美国 · 38ms": 1.0,
+      "🇺🇸 美国 · 33ms": 1.0,
       "🇺🇸 美国 · 47ms": 1.0,
-      "🇺🇸 美国 · 114ms": 1.0,
-      "🇺🇸 美国 · 49ms": 1.0,
-      "🇺🇸 美国 · 99ms": 1.0,
-      "🇨🇦 加拿大 · 135ms": 1.0,
-      "🇺🇸 美国 · 88ms": 1.0,
-      "🇨🇦 加拿大 · 155ms": 1.0,
-      "🇺🇸 美国 · 98ms": 1.0,
-      "🇺🇸 美国 · 172ms": 1.0,
-      "🇺🇸 美国 · 132ms": 1.0,
-      "🇺🇸 美国 · 101ms": 1.0,
-      "🇺🇸 美国 · 106ms": 1.0,
-      "🇺🇸 美国 · 91ms": 1.0,
-      "🇺🇸 美国 · 102ms": 1.0,
-      "🇺🇸 美国 · 96ms": 1.0
+      "🇺🇸 美国 · 43ms": 1.0,
+      "🇺🇸 美国 · 32ms": 1.0
     }
   },
   "geo": {
     "url": "https://www.cloudflare.com/cdn-cgi/trace",
-    "verified": 48,
-    "upstream_mismatched": 21,
+    "verified": 49,
+    "upstream_mismatched": 22,
     "examples": [
       {
         "upstream": "未知地区",
@@ -58,10 +46,6 @@
         "verified": "美国"
       },
       {
-        "upstream": "加拿大",
-        "verified": "美国"
-      },
-      {
         "upstream": "未知地区",
         "verified": "美国"
       },
@@ -78,7 +62,11 @@
         "verified": "美国"
       },
       {
-        "upstream": "加拿大",
+        "upstream": "未知地区",
+        "verified": "美国"
+      },
+      {
+        "upstream": "未知地区",
         "verified": "美国"
       },
       {
@@ -132,201 +120,205 @@
     ]
   },
   "latency_ms": {
-    "min": 52,
-    "median": 640,
-    "max": 4494,
+    "min": 24,
+    "median": 489,
+    "max": 4496,
     "ranked_candidates": [
       {
         "rank": 1,
-        "latency_ms": 37
+        "latency_ms": 24
       },
       {
         "rank": 2,
-        "latency_ms": 41
+        "latency_ms": 25
       },
       {
         "rank": 3,
-        "latency_ms": 47
+        "latency_ms": 25
       },
       {
         "rank": 4,
-        "latency_ms": 49
+        "latency_ms": 26
       },
       {
         "rank": 5,
-        "latency_ms": 70
+        "latency_ms": 26
       },
       {
         "rank": 6,
-        "latency_ms": 72
+        "latency_ms": 26
       },
       {
         "rank": 7,
-        "latency_ms": 88
+        "latency_ms": 26
       },
       {
         "rank": 8,
-        "latency_ms": 91
+        "latency_ms": 26
       },
       {
         "rank": 9,
-        "latency_ms": 96
+        "latency_ms": 27
       },
       {
         "rank": 10,
-        "latency_ms": 98
+        "latency_ms": 27
       },
       {
         "rank": 11,
-        "latency_ms": 98
+        "latency_ms": 29
       },
       {
         "rank": 12,
-        "latency_ms": 98
+        "latency_ms": 32
       },
       {
         "rank": 13,
-        "latency_ms": 98
+        "latency_ms": 33
       },
       {
         "rank": 14,
-        "latency_ms": 98
+        "latency_ms": 34
       },
       {
         "rank": 15,
-        "latency_ms": 99
+        "latency_ms": 34
       },
       {
         "rank": 16,
-        "latency_ms": 99
+        "latency_ms": 34
       },
       {
         "rank": 17,
-        "latency_ms": 99
+        "latency_ms": 34
       },
       {
         "rank": 18,
-        "latency_ms": 99
+        "latency_ms": 34
       },
       {
         "rank": 19,
-        "latency_ms": 100
+        "latency_ms": 34
       },
       {
         "rank": 20,
-        "latency_ms": 100
+        "latency_ms": 35
       },
       {
         "rank": 21,
-        "latency_ms": 100
+        "latency_ms": 35
       },
       {
         "rank": 22,
-        "latency_ms": 101
+        "latency_ms": 35
       },
       {
         "rank": 23,
-        "latency_ms": 101
+        "latency_ms": 35
       },
       {
         "rank": 24,
-        "latency_ms": 101
+        "latency_ms": 36
       },
       {
         "rank": 25,
-        "latency_ms": 102
+        "latency_ms": 36
       },
       {
         "rank": 26,
-        "latency_ms": 102
+        "latency_ms": 36
       },
       {
         "rank": 27,
-        "latency_ms": 104
+        "latency_ms": 37
       },
       {
         "rank": 28,
-        "latency_ms": 106
+        "latency_ms": 37
       },
       {
         "rank": 29,
-        "latency_ms": 112
+        "latency_ms": 37
       },
       {
         "rank": 30,
-        "latency_ms": 113
+        "latency_ms": 37
       },
       {
         "rank": 31,
-        "latency_ms": 113
+        "latency_ms": 37
       },
       {
         "rank": 32,
-        "latency_ms": 113
+        "latency_ms": 37
       },
       {
         "rank": 33,
-        "latency_ms": 114
+        "latency_ms": 37
       },
       {
         "rank": 34,
-        "latency_ms": 116
+        "latency_ms": 37
       },
       {
         "rank": 35,
-        "latency_ms": 117
+        "latency_ms": 37
       },
       {
         "rank": 36,
-        "latency_ms": 117
+        "latency_ms": 37
       },
       {
         "rank": 37,
-        "latency_ms": 117
+        "latency_ms": 37
       },
       {
         "rank": 38,
-        "latency_ms": 119
+        "latency_ms": 37
       },
       {
         "rank": 39,
-        "latency_ms": 119
+        "latency_ms": 37
       },
       {
         "rank": 40,
-        "latency_ms": 119
+        "latency_ms": 38
       },
       {
         "rank": 41,
-        "latency_ms": 120
+        "latency_ms": 39
       },
       {
         "rank": 42,
-        "latency_ms": 122
+        "latency_ms": 42
       },
       {
         "rank": 43,
-        "latency_ms": 124
+        "latency_ms": 42
       },
       {
         "rank": 44,
-        "latency_ms": 132
+        "latency_ms": 43
       },
       {
         "rank": 45,
-        "latency_ms": 135
+        "latency_ms": 44
       },
       {
         "rank": 46,
-        "latency_ms": 155
+        "latency_ms": 46
       },
       {
         "rank": 47,
-        "latency_ms": 159
+        "latency_ms": 46
       },
       {
         "rank": 48,
-        "latency_ms": 172
+        "latency_ms": 47
+      },
+      {
+        "rank": 49,
+        "latency_ms": 47
       }
     ]
   }
