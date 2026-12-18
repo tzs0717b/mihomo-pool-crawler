@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-17T22:16:49+00:00",
-  "total_nodes": 9968,
+  "updated_at": "2026-12-18T05:39:04+00:00",
+  "total_nodes": 10646,
   "sources": {
     "freeSub": {
       "url": "https://raw.githubusercontent.com/Ruk1ng001/freeSub/main/clash.yaml",
@@ -11,37 +11,37 @@
     "NoMoreWalls": {
       "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.meta.yml",
       "ok": true,
-      "nodes": 333,
-      "parsed": 358
+      "nodes": 322,
+      "parsed": 346
     },
     "AutoMergePublicNodes": {
       "url": "https://raw.githubusercontent.com/chengaopan/AutoMergePublicNodes/master/list.meta.yml",
       "ok": true,
-      "nodes": 0,
-      "parsed": 358
+      "nodes": 67,
+      "parsed": 343
     },
     "zhuhaiuk": {
       "url": "https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/clash_config.yaml",
       "ok": true,
-      "nodes": 22,
-      "parsed": 30
+      "nodes": 27,
+      "parsed": 32
     },
     "free18": {
       "url": "https://raw.githubusercontent.com/free18/v2ray/main/c.yaml",
       "ok": true,
-      "nodes": 384,
-      "parsed": 384
+      "nodes": 495,
+      "parsed": 517
     },
     "ermaozi": {
       "url": "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml",
       "ok": true,
-      "nodes": 144,
-      "parsed": 421
+      "nodes": 107,
+      "parsed": 420
     },
     "Eternity": {
       "url": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity.yml",
       "ok": true,
-      "nodes": 116,
+      "nodes": 128,
       "parsed": 201
     },
     "anaer-Sub": {
@@ -53,8 +53,8 @@
     "yy1588133-proxy-pool": {
       "url": "https://raw.githubusercontent.com/yy1588133/proxy-pool/main/clash.yaml",
       "ok": true,
-      "nodes": 4,
-      "parsed": 1145
+      "nodes": 2,
+      "parsed": 1196
     },
     "go4sharing-sub": {
       "url": "https://raw.githubusercontent.com/go4sharing/sub/main/clash.yaml",
@@ -65,26 +65,26 @@
     "wzmwayne-proxy-node": {
       "url": "https://raw.githubusercontent.com/wzmwayne/proxy-node/main/output/aio/clash.yaml",
       "ok": true,
-      "nodes": 1550,
-      "parsed": 2164
+      "nodes": 2236,
+      "parsed": 2621
     },
     "735754647-Free-Nodes": {
       "url": "https://735754647.github.io/Free-Nodes/clash.yaml",
       "ok": true,
-      "nodes": 95,
+      "nodes": 104,
       "parsed": 205
     },
     "steam-100-free-proxy-sub": {
       "url": "https://raw.githubusercontent.com/steam-100/free-proxy-sub/data/clash.yaml",
       "ok": true,
-      "nodes": 7,
-      "parsed": 7
+      "nodes": 1,
+      "parsed": 1
     },
     "ermao-blog": {
       "url": "https://blog.ermao.net/sub/clash/ermao.net",
       "ok": true,
       "nodes": 0,
-      "parsed": 421
+      "parsed": 420
     },
     "clashfree.cc": {
       "url": "https://clashfree.cc/sub/clash.yaml",
@@ -101,37 +101,37 @@
     "snakem982-proxypool": {
       "url": "https://raw.githubusercontent.com/snakem982/proxypool/main/source/clash-meta-2.yaml",
       "ok": true,
-      "nodes": 18,
+      "nodes": 22,
       "parsed": 64
     },
     "OgdenThomas-freesub": {
       "url": "https://cdn.jsdelivr.net/gh/OgdenThomas/freesub@main/output/clash.yaml",
       "ok": true,
-      "nodes": 248,
-      "parsed": 365
+      "nodes": 324,
+      "parsed": 487
     },
     "ovmvo-FreeSub": {
       "url": "https://raw.githubusercontent.com/ovmvo/FreeSub/refs/heads/main/sub/permanent/mihomo.yaml",
       "ok": true,
-      "nodes": 90,
+      "nodes": 88,
       "parsed": 96
     },
     "Au1rxx-free-vpn-subscriptions": {
       "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/clash.yaml",
       "ok": true,
-      "nodes": 196,
-      "parsed": 1950
+      "nodes": 238,
+      "parsed": 1955
     },
     "Barabama-FreeNodes": {
       "url": "https://raw.githubusercontent.com/Barabama/FreeNodes/refs/heads/main/nodes/merged.yaml",
       "ok": true,
-      "nodes": 2189,
+      "nodes": 1829,
       "parsed": 2702
     },
     "ssrsub-ssr": {
       "url": "https://raw.githubusercontent.com/ssrsub/ssr/master/clash.yaml",
       "ok": true,
-      "nodes": 405,
+      "nodes": 404,
       "parsed": 436
     },
     "vxiaov-free_proxies": {
@@ -143,13 +143,13 @@
     "xrayvip": {
       "url": "https://www.xrayvip.com/free.yaml",
       "ok": true,
-      "nodes": 59,
+      "nodes": 62,
       "parsed": 116
     },
     "jiedianshouce": {
       "url": "https://jiedianshouce.com/free-nodes/latest.yaml",
       "ok": true,
-      "nodes": 7,
+      "nodes": 11,
       "parsed": 20
     },
     "firefoxmmx2": {
@@ -161,14 +161,14 @@
     "learnLi-free-nodes": {
       "url": "https://raw.githubusercontent.com/learnLi/free-nodes/output/list.meta.cn.yml",
       "ok": true,
-      "nodes": 401,
-      "parsed": 582
+      "nodes": 426,
+      "parsed": 563
     },
     "kooker-FreeSubsCheck": {
       "url": "https://raw.githubusercontent.com/kooker/FreeSubsCheck/main/mihomo.yaml",
       "ok": true,
-      "nodes": 0,
-      "parsed": 3
+      "nodes": 9,
+      "parsed": 89
     },
     "longyang-free-nodes-sub": {
       "url": "https://cdn.jsdelivr.net/gh/longyang1233/free-nodes-sub@main/clash.yaml",
@@ -179,13 +179,13 @@
     "clashv2rayfree-20261218": {
       "url": "https://clashv2rayfree.com/sub/20261218-clash.yaml",
       "ok": true,
-      "nodes": 1121,
-      "parsed": 1840
+      "nodes": 1161,
+      "parsed": 1824
     },
     "clashv2rayfree-20261217": {
       "url": "https://clashv2rayfree.com/sub/20261217-clash.yaml",
       "ok": true,
-      "nodes": 110,
+      "nodes": 114,
       "parsed": 428
     }
   }
